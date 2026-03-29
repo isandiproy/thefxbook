@@ -1,20 +1,15 @@
 'use client'
 
 import { useAppStore } from '@/lib/store'
-import { createClient } from '@/lib/supabase/client'
-import { useRouter } from 'next/navigation'
 import { LayoutGrid, BarChart3, Calendar, Activity, Calculator, Power } from 'lucide-react'
-import type { User } from '@supabase/supabase-js'
 
 interface SidebarProps {
   activePage: string
   onPageChange: (page: string) => void
-  user?: User | null
 }
 
-export function Sidebar({ activePage, onPageChange, user }: SidebarProps) {
-  const { toggleTheme, theme } = useAppStore()
-  const router = useRouter()
+export function Sidebar({ activePage, onPageChange }: SidebarProps) {
+  const { currentUser, signOut, toggleTheme, theme } = useAppStore()
   
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
@@ -27,15 +22,7 @@ export function Sidebar({ activePage, onPageChange, user }: SidebarProps) {
     { id: 'calculator', label: 'Calculator', icon: Calculator },
   ]
   
-  const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Trader'
-  const userEmail = user?.email || '-'
-  const userInitial = userName?.[0]?.toUpperCase() || 'T'
-  
-  const handleSignOut = async () => {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    router.push('/auth/login')
-  }
+  const userInitial = currentUser?.name?.[0]?.toUpperCase() || 'T'
   
   return (
     <div 
@@ -140,12 +127,12 @@ export function Sidebar({ activePage, onPageChange, user }: SidebarProps) {
           >
             {userInitial}
           </div>
-          <div className="overflow-hidden">
-            <div className="text-[12px] font-semibold truncate" style={{ color: 'var(--text)' }}>
-              {userName}
+          <div>
+            <div className="text-[12px] font-semibold" style={{ color: 'var(--text)' }}>
+              {currentUser?.name || 'Trader'}
             </div>
-            <div className="text-[10px] truncate" style={{ color: 'var(--text3)' }}>
-              {userEmail}
+            <div className="text-[10px]" style={{ color: 'var(--text3)' }}>
+              {currentUser?.email || '-'}
             </div>
           </div>
         </div>
@@ -179,7 +166,7 @@ export function Sidebar({ activePage, onPageChange, user }: SidebarProps) {
         
         {/* Logout button */}
         <button
-          onClick={handleSignOut}
+          onClick={signOut}
           className="w-full mt-2 p-2 rounded-lg text-[12px] tracking-[1px] cursor-pointer transition-all hover:border-[var(--red)] hover:text-[var(--red)]"
           style={{ 
             background: 'none',
