@@ -35,14 +35,7 @@ export function AuthScreen() {
   }
   
   const handleGoogleSignIn = () => {
-    // Demo Google sign-in
-    const mockEmail = 'google.user@gmail.com'
-    const mockName = 'Google User'
-    
-    const result = signUp(mockName, mockEmail, 'google_oauth')
-    if (!result.success) {
-      signIn(mockEmail, 'google_oauth')
-    }
+    setError('Google Sign-In requires backend OAuth setup. Please use email/password to sign in or create an account.')
   }
   
   return (
