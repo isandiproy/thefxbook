@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --blue: #0057FF;
+  --blue-light: #2979FF;
+  --blue-dark: #003FCC;
+  --blue-glow: rgba(0,87,255,0.35);
+  --white: #FFFFFF;
+  --off-white: #F0F4FF;
+  --bg: #050B1A;
+  --bg2: #0A1428;
+  --bg3: #0F1E3C;
+  --card: #0D1A30;
+  --card2: #111E35;
+  --border: rgba(0,87,255,0.2);
+  --border2: rgba(0,87,255,0.08);
+  --text: #E8EEFF;
+  --text2: #8A9BC8;
+  --text3: #4A5A80;
+  --green: #00E676;
+  --red: #FF1744;
+  --gold: #FFD600;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+  
+  --background: var(--bg);
+  --foreground: var(--text);
+  --primary: var(--blue);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--bg2);
+  --secondary-foreground: var(--text);
+  --muted: var(--bg3);
+  --muted-foreground: var(--text2);
+  --accent: var(--blue);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--red);
+  --destructive-foreground: #FFFFFF;
+  --card-bg: var(--card);
+  --card-foreground: var(--text);
+  --popover: var(--card);
+  --popover-foreground: var(--text);
+  --input: var(--bg2);
+  --ring: var(--blue);
+}
+
+.light-mode {
+  --bg: #EDF2FF;
+  --bg2: #E0E9FF;
+  --bg3: #D0DCFF;
+  --card: #FFFFFF;
+  --card2: #F5F8FF;
+  --border: rgba(0,87,255,0.2);
+  --border2: rgba(0,87,255,0.06);
+  --text: #0A1428;
+  --text2: #3A5080;
+  --text3: #8A9BC8;
+  
+  --background: var(--bg);
+  --foreground: var(--text);
+  --secondary: var(--bg2);
+  --secondary-foreground: var(--text);
+  --muted: var(--bg3);
+  --muted-foreground: var(--text2);
+  --card-bg: var(--card);
+  --card-foreground: var(--text);
+  --popover: var(--card);
+  --popover-foreground: var(--text);
+  --input: var(--bg2);
+}
+
+@theme inline {
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-jetbrains: 'JetBrains Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-card: var(--card-bg);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-[var(--border)] outline-ring/50;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    font-family: var(--font-rajdhani);
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blue-dark);
+  border-radius: 3px;
+}
+
+/* Animation classes */
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease;
+}
+
+/* Utility classes */
+.font-bebas {
+  font-family: var(--font-bebas);
+}
+
+.font-rajdhani {
+  font-family: var(--font-rajdhani);
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains);
+}
+
+.text-positive {
+  color: var(--green);
+}
+
+.text-negative {
+  color: var(--red);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.bg-positive {
+  background: rgba(0, 230, 118, 0.12);
+}
+
+.bg-negative {
+  background: rgba(255, 23, 68, 0.12);
+}
+
+.bg-gold {
+  background: rgba(255, 214, 0, 0.12);
+}
